@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Posture Reminder</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      background: linear-gradient(135deg, #d9faff, #b6e2ff);
+      font-family: sans-serif;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .icon {
+      font-size: 80px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 15px;
+      color: #0077b6;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="icon">🧍‍♂️</div>
+    <h2>Sit up straight!<br>Relax your shoulders 😊</h2>
+    <audio id="reminderSound" src="tune.mp3" autoplay></audio>
+  </div>
+
+  <script src="reminder.js"></script>
+</body>
+</html>

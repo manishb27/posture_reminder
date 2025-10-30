@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Posture Reminder",
+  "version": "1.0",
+  "description": "Reminds you to correct your posture every 20 minutes with a gentle tune and animation.",
+  "permissions": ["notifications", "alarms"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
