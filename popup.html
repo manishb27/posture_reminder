@@ -1,12 +1,273 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Posture Reminder</title>
+  <title>Wellness Reminder</title>
+  <style>
+    body {
+      width: 350px;
+      padding: 0;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .header {
+      padding: 20px;
+      text-align: center;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .header p {
+      margin: 5px 0 0 0;
+      opacity: 0.9;
+      font-size: 13px;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .stats-section {
+      margin-bottom: 20px;
+    }
+
+    .stats-section h3 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .stat-item {
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 18px;
+      font-weight: bold;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    .next-reminder {
+      background: rgba(255,255,255,0.15);
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .next-reminder-time {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .next-reminder-type {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-primary:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-1px);
+    }
+
+    .settings-link {
+      text-align: center;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .settings-link a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: color 0.3s;
+    }
+
+    .settings-link a:hover {
+      color: white;
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .status-active {
+      background: #4CAF50;
+      box-shadow: 0 0 6px #4CAF50;
+    }
+
+    .status-paused {
+      background: #FF9800;
+      box-shadow: 0 0 6px #FF9800;
+    }
+
+    .reminder-types {
+      display: flex;
+      justify-content: space-around;
+      margin: 15px 0;
+      padding: 10px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+    }
+
+    .reminder-type {
+      text-align: center;
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 6px;
+      transition: background 0.3s;
+      flex: 1;
+    }
+
+    .reminder-type:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .reminder-type-icon {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .reminder-type-label {
+      font-size: 10px;
+      opacity: 0.8;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.7;
+    }
+  </style>
 </head>
 <body>
-  <h3>Posture Reminder</h3>
-  <p>You'll get a posture alert every 20 minutes.</p>
-  <button id="test">Test Reminder</button>
+  <div class="header">
+    <h2>🧍‍♂️ Wellness Reminder</h2>
+    <p>
+      <span class="status-indicator status-active" id="statusIndicator"></span>
+      <span id="statusText">Active</span>
+    </p>
+  </div>
+
+  <div class="content">
+    <div class="stats-section">
+      <h3>📊 Today's Stats</h3>
+      <div class="stats-grid" id="statsGrid">
+        <div class="loading">Loading...</div>
+      </div>
+    </div>
+
+    <div class="next-reminder" id="nextReminder">
+      <div class="next-reminder-time" id="nextReminderTime">--:--</div>
+      <div class="next-reminder-type" id="nextReminderType">Next reminder</div>
+    </div>
+
+    <div class="reminder-types">
+      <div class="reminder-type" data-type="posture">
+        <span class="reminder-type-icon">🧍‍♂️</span>
+        <div class="reminder-type-label">Posture</div>
+      </div>
+      <div class="reminder-type" data-type="eyeRest">
+        <span class="reminder-type-icon">👀</span>
+        <div class="reminder-type-label">Eye Rest</div>
+      </div>
+      <div class="reminder-type" data-type="stretching">
+        <span class="reminder-type-icon">🤸‍♂️</span>
+        <div class="reminder-type-label">Stretch</div>
+      </div>
+      <div class="reminder-type" data-type="hydration">
+        <span class="reminder-type-icon">💧</span>
+        <div class="reminder-type-label">Hydrate</div>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-primary" id="testReminder">
+        🎯 Test Reminder
+      </button>
+      <button class="btn btn-secondary" id="pauseReminders">
+        ⏸️ Pause for 1 hour
+      </button>
+    </div>
+
+    <div class="settings-link">
+      <a href="#" id="openSettings">
+        ⚙️ Open Settings
+      </a>
+    </div>
+  </div>
 
   <script src="popup.js"></script>
 </body>

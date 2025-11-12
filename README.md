@@ -4,12 +4,34 @@ A simple and effective Chrome extension that helps you maintain good posture by 
 
 ## 📋 Features
 
-- **Automatic Reminders**: Displays a posture reminder popup every 20 minutes
-- **Beautiful Animation**: Smooth fade-in and bouncing animation to catch attention gently
-- **Pleasant Visual Design**: Gradient background with a friendly posture icon
-- **Audio Alert**: Plays a gentle tune (tune.mp3) when the reminder appears
-- **Auto-Close**: Reminder popup automatically closes after 8 seconds
-- **Test Function**: Manual test button in the extension popup for immediate testing
+### 🎯 **Core Reminders**
+- **Posture Reminders**: Customizable alerts to sit up straight and relax shoulders
+- **Eye Rest Reminders**: 20-20-20 rule reminders to look away from screen
+- **Stretching Reminders**: Prompts to stand up and move your body
+- **Hydration Reminders**: Gentle nudges to drink water throughout the day
+
+### ⚙️ **Smart Features**
+- **Activity Detection**: Automatically pauses reminders when you're inactive
+- **Customizable Intervals**: Set different intervals for each reminder type (5-240 minutes)
+- **Pause Functionality**: Temporarily pause all reminders for 1 hour
+- **Snooze Option**: Delay reminders by 5 minutes when needed
+- **Theme Support**: Light and dark themes for all interfaces
+
+### 📊 **Statistics & Tracking**
+- **Daily Statistics**: Track total reminders, completed actions, and break types
+- **Performance Metrics**: Monitor acknowledged vs dismissed reminders
+- **Visual Dashboard**: Clean statistics display in popup and settings
+
+### 🔔 **Notification Options**
+- **Popup Windows**: Beautiful animated reminder windows with unique styling per type
+- **Browser Notifications**: Optional system notifications for less intrusive alerts
+- **Audio Alerts**: Custom sounds for different reminder types (when available)
+
+### 🎨 **User Interface**
+- **Modern Design**: Clean, gradient-based UI with smooth animations
+- **Responsive Settings**: Comprehensive options page with real-time preview
+- **Intuitive Popup**: Quick stats, controls, and one-click reminder tests
+- **Keyboard Shortcuts**: Enter to acknowledge, Escape to close, S to snooze
 
 ## 🚀 Installation
 
@@ -24,21 +46,27 @@ A simple and effective Chrome extension that helps you maintain good posture by 
 ```
 postureReminder/
 ├── manifest.json       # Extension configuration and permissions
-├── background.js       # Service worker for alarm management
-├── popup.html         # Extension popup interface
-├── popup.js           # Popup functionality with test button
-├── reminder.html      # Reminder popup with animation and styling
-├── reminder.js        # Auto-close functionality for reminder
-└── README.md          # This file
+├── background.js       # Service worker for alarms, settings, and statistics
+├── popup.html         # Extension popup with stats and controls
+├── popup.js           # Popup functionality and data management
+├── reminder.html      # Multi-type reminder popup with themes
+├── reminder.js        # Reminder logic, snooze, and user interactions
+├── options.html       # Settings page with comprehensive controls
+├── options.js         # Settings management and theme handling
+├── icon.png           # Extension icon (placeholder needed)
+└── README.md          # This documentation
 ```
 
 ## 🛠️ How It Works
 
-1. **Background Service**: `background.js` creates a recurring alarm every 20 minutes
-2. **Alarm Handler**: When the alarm triggers, it opens a styled popup window
-3. **Reminder Display**: `reminder.html` shows an animated reminder with sound
-4. **Auto-Close**: The reminder automatically closes after 8 seconds
-5. **Manual Test**: Users can test the reminder using the extension popup button
+1. **Initialization**: Extension loads user settings and creates appropriate alarms for each enabled reminder type
+2. **Activity Monitoring**: Background service tracks tab activity to detect when user is active/inactive
+3. **Smart Triggering**: Alarms check for pause status and activity levels before showing reminders
+4. **Multi-Type Reminders**: Different reminder types show unique content, animations, and styling
+5. **User Interactions**: Users can acknowledge, snooze, or dismiss reminders with visual feedback
+6. **Statistics Tracking**: All interactions are logged for performance insights and user feedback
+7. **Settings Sync**: User preferences are synchronized across browser instances using Chrome storage
+8. **Theme Management**: Real-time theme switching affects all extension interfaces
 
 ## 🎨 Current Styling
 
@@ -49,18 +77,33 @@ postureReminder/
 
 ## 🔧 Configuration
 
-You can customize the extension by modifying these values:
+### ⚙️ **Settings Page Access**
+- Right-click extension icon → "Options"
+- Or click "Open Settings" in the extension popup
+- All settings auto-save and sync across browser instances
 
-- **Reminder Interval**: Change `periodInMinutes: 20` in `background.js`
-- **Auto-close Time**: Modify `8000` (8 seconds) in `reminder.js`
-- **Window Size**: Adjust `width: 300, height: 200` in `background.js` and `popup.js`
-- **Colors & Styling**: Edit CSS in `reminder.html`
+### 🎛️ **Available Settings**
+- **Reminder Intervals**: 5-240 minutes for each reminder type
+- **Enabled Breaks**: Toggle individual reminder types on/off
+- **Notification Style**: Choose between popups or browser notifications
+- **Theme**: Light or dark theme for all interfaces
+- **Activity Detection**: Enable/disable smart pause during inactivity
+- **Inactivity Threshold**: 1-30 minutes before pausing reminders
 
-## 📋 Missing Files
+### 🎨 **Customization Options**
+- **Themes**: Automatic dark/light theme switching
+- **Reminder Content**: Each type has unique messages and tips
+- **Animation Styles**: Different animations for each reminder type
+- **Statistics Reset**: Option to reset all tracked statistics
 
-The extension references some files that aren't currently present:
-- `icon.png` - Extension icon (16px, 48px, 128px versions needed)
-- `tune.mp3` - Audio file for the reminder sound
+## 📋 Optional Assets
+
+The extension can use these optional files for enhanced experience:
+- **`icon.png`** - Extension icon (128x128px recommended)
+- **Audio Files**: `posture.mp3`, `eye-rest.mp3`, `stretching.mp3`, `hydration.mp3`
+- **Custom Sounds**: Users can replace audio files with their own gentle reminder sounds
+
+*Note: The extension works fully without these files - they're enhancements only.*
 
 ## 🚀 Potential Enhancements
 

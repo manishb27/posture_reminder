@@ -1,0 +1,11 @@
+# Placeholder Icon File
+
+This would be the extension icon file (icon.png).
+Since we can't create actual PNG files through text, please add a 128x128 pixel icon with the following specs:
+
+- Background: Light blue gradient
+- Icon: Simple posture figure or 🧍‍♂️ emoji
+- Format: PNG
+- Sizes needed: 16x16, 48x48, 128x128
+
+For now, the extension will work but may show a generic icon.

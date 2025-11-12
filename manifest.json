@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Posture Reminder",
-  "version": "1.0",
-  "description": "Reminds you to correct your posture every 20 minutes with a gentle tune and animation.",
-  "permissions": ["notifications", "alarms"],
+  "version": "2.0",
+  "description": "Comprehensive wellness reminder with posture, eye rest, stretching, and hydration alerts with smart activity detection.",
+  "permissions": ["notifications", "alarms", "storage", "tabs", "activeTab"],
   "action": {
     "default_popup": "popup.html",
     "default_icon": "icon.png"
@@ -11,6 +11,7 @@
   "background": {
     "service_worker": "background.js"
   },
+  "options_page": "options.html",
   "icons": {
     "16": "icon.png",
     "48": "icon.png",
